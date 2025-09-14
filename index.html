@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">File Handling</h1>
+    <div class="container mt3">
+      
+        <br>
+
+        <h2 style="color: red; text-align: center;">
+            <u>File Handling
+            </u>
+        </h2>
+        <p>
+            When writing small Python programs, we typically store data in variables. However, this data exists only while the program is running. Once the program ends, everything in memory is lost.
+<br>In real-world applications, we often need to store data, such as user information, logs, configuration details, or reports, permanently so that it can be accessed later. This is where file handling comes in.
+<br>With <b style="color: blueviolet;">file handling</b>, we can:
+
+        </p>
+
+        <ul style="font-size: 1.4rem;">
+            <li><b style="color: blueviolet;">Create</b> new files</li>
+            <li><b style="color: blueviolet;">Read</b> existing files</li>
+            <li><b style="color: blueviolet;">Write</b> data to files</li>
+            <li><b style="color: blueviolet;">Append</b> new data to existing files</li>
+        </ul>
+
+
+
+        <br>
+
+        <h2 style="color: red; text-align: center;">
+            <u>
+               Why do we need file handling?
+            </u>
+        </h2>
+
+        <ul>
+            <li><b style="color: blueviolet;">Store data permanently:</b> Unlike variables that disappear when your program ends, files stay on your computer forever.</li>
+            <li><b style="color: blueviolet;">Share information:</b> Files can be shared between different programs and people.</li>
+            <li><b style="color: blueviolet;">Process large amounts of data:</b> Read data from spreadsheets and text files.</li>
+            <li><b style="color: blueviolet;">Create reports:</b> Generate output files with results from your Python programs.</li>
+        </ul>
+        <p>
+            Now that we know why file handling is important, let’s explore the functions Python provides to work with files effectively.
+        </p>
+
+
+
+        <h2 style="color: red; text-align: center;">
+            <u>
+                Working With Files
+            </u>
+        </h2>
+        <p style="line-height: 2.5rem;">
+            Before we learn the functions, let’s have a look at the file in the activity template. In the activity template provided, you’ll see a text file named <b>test.txt</b>. 
+<br>You can double-tap on <b>test.txt</b> to see its contents. We will use it to practice file operations.
+<br><img width="25%" src="./images/Image_1.png" alt="">
+
+
+<br><br><b style="color: rgb(71, 153, 126);font-size: 1.6rem;">Opening a File</b>
+
+<br>Before you can read from or write to a file, you need to open it in Python. This is done using the built-in <b>open()</b> function.
+
+<br><b style="color: blueviolet;">open():</b> It is a pre-defined function in Python that opens a file and returns the file object.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+ <br>file_object = open(file, mode)
+
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li><b>file:</b> The name or path of the file you wish to open.</li>
+            <li><b>mode:</b> A string that specifies the mode(read, write, or append) in which the file should be opened. If not specified, the default mode is read ('r')</li>
+        </ul>
+        <img width="55%" src="./images/Image_2.png" alt="">
+    </p><br>
+    <p>
+        <b style="color: rgb(71, 153, 126);font-size: 1.6rem;">Comman File Modes</b>
+    </p>
+    <table style="width: 100%; text-align: center;justify-content: center; font-size: 1.4rem;">
+        <thead>
+            <tr>
+            <th>Mode</th>
+            <th>Description</th>
+            <th>Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>r</td>
+                <td>Read. Opens the file for reading and shows an error if the file doesn’t exist.</td>
+                <td>
+                    If the file <b> exists:</b>
+                    <br><img width="70%" src="./images/Image_3.png" alt="">
+                    <br>If the file <b>does not exist:</b>
+                    <br><img width="100%" src="./images/Image_4.png" alt="">
+                </td>
+            </tr>
+            <tr>
+                <td>w</td>
+                <td>Write. Opens the file for writing. Creates a new file if it doesn’t exist.</td>
+                <td><img width="70%" src="./images/Image_5.png" alt=""></td>
+            </tr>
+            <tr>
+                <td>a</td>
+                <td>Append. Opens the file for adding content at the end. Creates a new file if it doesn’t exist.</td>
+                <td><img width="70%" src="./images/Image_6.png" alt=""></td>
+            </tr>
+        </tbody>
+    </table>
+        
+
+
+        <br><p style="line-height: 2.5rem;">
+            <b style="color: rgb(71, 153, 126);font-size: 1.6rem;">Reading from Files</b>
+
+<br>Now that we know how to open files in different modes, let’s see how we can read data from a file. Let’s first create a file named read_file.py
+<br><img width="25%" src="./images/Image_7.png" alt="">
+
+
+<br><br>Now let’s open the file in read mode ('r'). 
+<br><img width="35%" src="./images/Image_8.png" alt="">
+
+
+<br>Now that we have opened the file in read mode ('r'), the file object returned by <b>open()</b> provides several methods to access the file’s content. These methods allow us to read the file in different ways, depending on our needs, whether we want to read the entire content at once, line by line, or as a list of lines.
+
+<br>Let’s look at these methods one by one.
+
+        </p>
+
+        <ul style="font-size: 1.4rem;">
+            <li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">read()</b>
+
+<br><b style="color: blueviolet;">read():</b> It reads the file and returns the entire content as a string.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>content = file_object.read()
+<br><img width="35%" src="./images/Image_9.png" alt="">
+
+
+<br><br><b>Output:</b>
+<br><img width="55%" src="./images/Image_10.png" alt="">
+
+            </li>
+            <br>
+            <li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">readline()</b>
+
+<br><b style="color: blueviolet;">readline():</b> It reads one line at a time. Every time you call readline(), it reads the next line in the file, making it very useful for processing files line by line, especially large files.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>line = file_object.readline()
+<br><img width="35%" src="./images/Image_11.png" alt="">
+
+<br><br><b>Output:</b>
+<br><img width="65%" src="./images/Image_12.png" alt="">
+
+
+<br><br><b>Every time we call readline(), Python reads the next line in the file. Let’s call it again and see what happens.
+</b>
+<br><img width="40%" src="./images/Image_13.png" alt="">
+
+<br><br><b>Output:</b>
+<br><img width="65%" src="./images/Image_14.png" alt="">
+
+            </li>
+            <br>
+            <li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">readlines()</b>
+
+<br><b style="color: blueviolet;">readlines():</b> Reads all lines and returns a list of strings. Each element in the list corresponds to one line in the file.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>lines = file_object.readlines()
+<br><img width="60%" src="./images/Image_15.png" alt="">
+
+
+<br><br><b>Output:</b>
+<br><img width="65%" src="./images/Image_16.png" alt="">
+            </li>
+        </ul>
+
+
+        <br>
+        <p>
+            <b style="color: rgb(71, 153, 126);font-size: 1.6rem;">Writing to Files</b>
+            <br>Now that we know how to open files in different modes, let’s see how we can write data into a file. For this, we generally use write mode ('w').
+
+<br>Let’s create a new file <b>write_file.py</b>
+<br><img width="25%" src="./images/Image_17.png" alt="">
+<br><br>Let’s open <b>sample.txt</b> in write mode.
+<br><img width="35%" src="./images/Image_18.png" alt="">
+<br><br><b>sample.txt before execution of write_file.py</b>
+<br><img width="35%" src="./images/Image_19.png" alt="">
+<br><br><b>sample.txt after execution of write_file.py</b>
+<br><img width="35%" src="./images/Image_20.png" alt="">
+<br>Now that we have opened the file in write mode ('w'), the file object returned by open() provides methods that allow us to write data to the file.
+
+<br><br>Let’s look at these methods one by one.
+
+        </p>
+        <ul>
+            <li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">write()</b>
+
+<br><b style="color: blueviolet;">write():</b> Writes a single string into the file. If the file already has some content, this method will overwrite it (when opened in write mode). It also returns an integer representing the number of characters written.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>file_object.write(string)
+<br><img width="55%" src="./images/Image_21.png" alt="">
+
+
+<br><br><b>sample.txt after execution of write_file.py:</b>
+<br><img width="45%" src="./images/Image_22.png" alt="">
+            </li>
+            <br><li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">writelines()</b>
+
+<br><b style="color: blueviolet;">writelines():</b> Writes a list of strings to the file. Note that it does not add newline characters automatically, so you must include \n in the strings if you want lines to appear on separate lines.
+
+<br><b style="color: rgb(39, 168, 39);">Syntax:</b>
+
+<br>file_object.writelines(list_of_strings)
+
+<br><br>Let’s try to open a file in write mode, which doesn’t exist in the folder, and use writelines to write multiple lines.
+<br><img width="55%" src="./images/Image_23.png" alt="">
+<br><br><b>Files before executing write_file.py:</b>
+<br><img width="25%" src="./images/Image_24.png" alt="">
+<br><br><b>Files after executing write_file.py</b>
+<br><img width="25%" src="./images/Image_25.png" alt="">
+<br><br><b>lines.txt after execution of write_file.py:</b>
+<br><img width="25%" src="./images/Image_26.png" alt="">
+            </li>
+        </ul>
+
+        <br><p>
+           <b style="color: rgb(71, 153, 126);font-size: 1.6rem;"> Appending Data to Files</b>
+
+<br>Sometimes, instead of overwriting a file, we want to add new data at the end of an existing file. For this, we use append mode ('a').
+
+<br>Let’s create a new file, append_file.py.
+<br><img width="23%" src="./images/Image_27.png" alt="">
+
+
+<br><br>Now let’s open sample.txt in append mode.
+<br><img width="35%" src="./images/Image_28.png" alt="">
+        </p>
+        <ul>
+            <li>
+               <b style="color: rgb(71, 153, 126);font-size: 1.55rem;"> write()</b>
+
+<br>Let’s write a string using <b>file_object.write()</b>
+<br><img width="50%" src="./images/Image_29.png" alt="">
+
+
+<br><br><b>sample.txt before execution of append_file.py:</b>
+<br><img width="50%" src="./images/Image_30.png" alt="">
+
+
+<br><br><b>sample.txt after execution of append_file.py:</b>
+<br><img width="65%" src="./images/Image_31.png" alt="">
+            </li>
+            <br><li>
+                <b style="color: rgb(71, 153, 126);font-size: 1.55rem;">writelines()</b>
+                <br>Let’s try appending multiple lines using <b>file_object.writelines()</b>
+<br><img width="75%" src="./images/Image_32.png" alt="">
+
+
+<br><br><b>sample.txt before execution of append_file.py:</b>
+<br><img width="75%" src="./images/Image_33.png" alt="">
+
+
+<br><br><b>sample.txt after execution of append_file.py:</b>
+<br><img width="75%" src="./images/Image_34.png" alt="">
+            </li>
+        </ul>
+        <br><p>
+            <b style="color: rgb(71, 153, 126);font-size: 1.6rem;">Closing Files</b>
+
+<br>When we open a file, Python keeps a connection between our program and the file. This connection uses resources (like memory). After we are done with reading or writing, it’s a good practice to close the file using the close() method.
+
+<br><br><b style="color: blueviolet;">close():</b> This method closes the file that was opened using open(). Closing a file frees up the resources used by the program and ensures that all data is properly written to the disk. Once closed, the file cannot be read or written to unless it is opened again.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>file_object.close()
+<br><img width="25%" src="./images/Image_35.png" alt="">
+        </p>
+
+        <br><p>
+            <b style="color: rgb(71, 153, 126); font-size: 1.6rem;">Using with Statement</b>
+
+<br>A <b style="color: blueviolet;">with</b> block in Python is used to handle things that need to be started and then properly finished. For example, when you open a file, you also need to close it after you have finished reading. A <b style="color: blueviolet;">with</b> block makes sure this happens automatically, so you don’t forget.
+
+<br><b style="color: rgb(39, 168, 39);"><u>Syntax:</u></b>
+
+<br>with open(file, mode) as file_object:
+<br>    # work with the file
+<br># the file is automatically closed after this block
+<br><img width="45%" src="./images/Image_36.png" alt="">
+<br><br><b>Output:</b>
+<br><img width="65%" src="./images/Image_37.png" alt="">
+        </p>
+
+
+
+
+
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
